@@ -44,9 +44,10 @@ export default function TranslationPage() {
     // This is where you would convert the translated sentences into the specific format your SignAvatar expects
     // For example, if your SignAvatar needs an array of {x, y, z} coordinates for each sentence, you would do that transformation here.
     // This is a placeholder and should be replaced with your actual logic.
-    const translation_words = translationResponse.words
+    const translation_words = translationResponse.translation
+    console.log("Requesting animation data for words:", translation_words)
     try {
-      const animation_request = await fetch("http://localhost:8000/api/get_animations/", {
+      const animation_request = await fetch("https://stenothermal-isabell-predigital.ngrok-free.dev/api/get_animations/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({text: translation_words})
@@ -103,10 +104,12 @@ export default function TranslationPage() {
         }
 
         const translation_data = await response.json();
+        
         console.log("Translation fully complete:", translation_data);
         // Update your state to trigger the 3D Avatar canvas update
         setTranslationData(translation_data); 
         getAnimationDataFromTranslation(translation_data);
+
 
       } catch (error) {
         console.error("Pipeline failure:", error);
